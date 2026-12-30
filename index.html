@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHANGE LIFE CHURCH | 2027/3/28(日)受洗禮拜報名</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#F2ECE1',
+            gold: '#8C6D46',
+            goldLight: '#A68A64',
+            ink: '#3D352E',
+            muted: '#6B6056',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #3D352E;
+      font-family: "Noto Sans TC", sans-serif;
+    }
+    html.font-lg {
+      font-size: 18px;
+    }
+    html.font-xl {
+      font-size: 20px;
+    }
+    .step-fade {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- 隱藏表單供 Netlify Forms 偵測欄位 -->
+  <form name="baptism-registration-2026" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="姓名">
+    <input type="text" name="性別">
+    <input type="text" name="出生年(民國)">
+    <input type="text" name="出生月">
+    <input type="text" name="出生日">
+    <input type="text" name="所屬分堂">
+    <input type="text" name="所屬牧區類別">
+    <input type="text" name="所屬牧區與小組">
+    <input type="text" name="受洗者連絡電話">
+    <input type="text" name="兒童年級">
+    <input type="text" name="是否參加過經歷神營會">
+    <input type="text" name="區長是否談過基要真理">
+    <textarea name="其他備註"></textarea>
+  </form>
+
+  <!-- 主內容區 -->
+  <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-grow">
+
+    <!-- 長輩友善：字體大小切換列 -->
+    <div class="flex justify-end items-center gap-1.5 mb-4">
+      <span class="text-xs text-muted mr-1">字體大小：</span>
+      <button type="button" id="font-btn-normal" onclick="setFontSize('normal')"
+        class="px-2.5 py-1 rounded-full text-xs font-medium border border-gold bg-gold text-white transition">
+        標準
+      </button>
+      <button type="button" id="font-btn-lg" onclick="setFontSize('lg')"
+        class="px-2.5 py-1 rounded-full text-xs font-medium border border-sand bg-white text-ink hover:bg-sand/60 transition">
+        大
+      </button>
+      <button type="button" id="font-btn-xl" onclick="setFontSize('xl')"
+        class="px-2.5 py-1 rounded-full text-xs font-medium border border-sand bg-white text-ink hover:bg-sand/60 transition">
+        特大
+      </button>
+    </div>
+
+    <!-- 標題區塊 -->
+    <header class="text-center mb-8 sm:mb-10">
+      <p id="site-subtitle" class="font-serif text-sm sm:text-base font-bold text-gold tracking-[0.2em] mb-1.5">
+        CHANGE LIFE CHURCH
+      </p>
+      <h1 id="site-title" class="font-serif text-2xl sm:text-4xl font-bold text-ink tracking-wide mb-3">
+        2027/3/28(日)受洗禮拜報名
+      </h1>
+      <div class="w-16 h-0.5 bg-goldLight mx-auto"></div>
+    </header>
+
+    <!-- 階段一：首頁 -->
+    <section id="step-1" class="step-fade space-y-6">
+      <!-- 個資保護聲明 -->
+      <div class="bg-white/90 border border-sand rounded-2xl p-5 sm:p-6 shadow-sm">
+        <p id="privacy-text" class="text-sm sm:text-base text-muted leading-relaxed">
+          本表個人資料將作建檔處理，並於日後會務活動運作之目的內，由教會及同工作為聯絡通訊、關懷及相關合理運用。我們會盡善良管理人責任，妥善保管資料，避免外洩或不當用途之使用。
+        </p>
+      </div>
+
+      <!-- 各分堂受洗資訊（可點選切換） -->
+      <div class="bg-white border border-sand rounded-2xl p-5 sm:p-6 shadow-sm">
+        <h2 class="font-serif text-lg sm:text-xl font-bold text-gold mb-4 text-center">各分堂受洗資訊</h2>
+        <div class="flex flex-wrap gap-2 justify-center mb-5" role="tablist">
+          <button type="button" id="tab-jc" onclick="switchCampusTab('jc')"
+            class="px-5 py-2.5 rounded-full text-sm sm:text-base font-medium transition bg-gold text-white shadow-sm">
+            江翠 / 新莊（在江子翠受洗）
+          </button>
+          <button type="button" id="tab-lk" onclick="switchCampusTab('lk')"
+            class="px-5 py-2.5 rounded-full text-sm sm:text-base font-medium transition bg-sand text-ink hover:bg-goldLight/20">
+            林口（在林口受洗）
+          </button>
+        </div>
+
+        <div id="info-jc" class="bg-cream border border-sand/80 rounded-xl p-5 text-sm sm:text-base text-ink leading-relaxed whitespace-pre-line"></div>
+        <div id="info-lk" class="hidden bg-cream border border-sand/80 rounded-xl p-5 text-sm sm:text-base text-ink leading-relaxed whitespace-pre-line"></div>
+      </div>
+
+      <!-- 首頁操作按鈕（「我要報名受洗」置於上方且更顯眼） -->
+      <div class="flex flex-col gap-3.5 items-center pt-3">
+        <button type="button" onclick="goToStep(2)"
+          class="w-full max-w-md px-10 py-4 rounded-full bg-gold hover:bg-goldLight text-white font-bold text-lg sm:text-xl tracking-wide transition shadow-lg ring-4 ring-gold/15">
+          我要報名受洗
+        </button>
+        <button type="button" onclick="openStatusModal()"
+          class="w-full max-w-md px-7 py-3 rounded-full border border-gold/60 text-gold bg-white hover:bg-sand/60 font-medium text-sm sm:text-base transition shadow-sm">
+          查看目前報名狀況
+        </button>
+      </div>
+    </section>
+
+    <!-- 階段二：填寫報名資料 -->
+    <section id="step-2" class="hidden step-fade">
+      <div class="bg-white border border-sand rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between border-b border-sand pb-4 mb-6">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold">填寫報名資料</h2>
+          <button type="button" onclick="goToStep(1)" class="text-sm text-muted hover:text-gold underline">返回首頁</button>
+        </div>
+
+        <form id="baptism-form" onsubmit="handleReview(event)" class="space-y-6">
+          <!-- 姓名與性別 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-name" class="block text-sm font-medium text-ink mb-1.5">姓名 <span class="text-red-500">*</span></label>
+              <input type="text" id="f-name" required placeholder="請輸入真實姓名"
+                class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/40 focus:outline-none focus:ring-2 focus:ring-goldLight">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-ink mb-1.5">性別 <span class="text-red-500">*</span></label>
+              <div class="flex gap-6 py-2.5">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="gender" value="男" required class="accent-gold w-4 h-4">
+                  <span>男</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="gender" value="女" required class="accent-gold w-4 h-4">
+                  <span>女</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 生日 (民國) -->
+          <div>
+            <label class="block text-sm font-medium text-ink mb-1.5">出生日期（民國） <span class="text-red-500">*</span></label>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <input type="number" id="f-byear" required min="1" max="115" placeholder="年 (例: 80)"
+                  class="w-full px-3 py-2.5 rounded-xl border border-sand bg-cream/40 focus:outline-none focus:ring-2 focus:ring-goldLight">
+              </div>
+              <div>
+                <input type="number" id="f-bmonth" required min="1" max="12" placeholder="月 (1-12)"
+                  class="w-full px-3 py-2.5 rounded-xl border border-sand bg-cream/40 focus:outline-none focus:ring-2 focus:ring-goldLight">
+              </div>
+              <div>
+                <input type="number" id="f-bday" required min="1" max="31" placeholder="日 (1-31)"
+                  class="w-full px-3 py-2.5 rounded-xl border border-sand bg-cream/40 focus:outline-none focus:ring-2 focus:ring-goldLight">
+              </div>
+            </div>
+          </div>
+
+          <!-- 所屬分堂 -->
+          <div>
+            <label class="block text-sm font-medium text-ink mb-1.5">所屬分堂 <span class="text-red-500">*</span></label>
+            <div class="flex flex-wrap gap-6 py-2">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="campus" value="江翠" required onchange="updateTruthHint()" class="accent-gold w-4 h-4">
+                <span>江翠</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="campus" value="新莊" required onchange="updateTruthHint()" class="accent-gold w-4 h-4">
+                <span>新莊</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="campus" value="林口" required onchange="updateTruthHint()" class="accent-gold w-4 h-4">
+                <span>林口</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 所屬牧區/小組類別（下拉選單） -->
+          <div class="bg-cream/60 border border-sand rounded-xl p-4 sm:p-5 space-y-4">
+            <p class="text-xs sm:text-sm text-muted">
+              1. 僅需選填受洗者所屬的牧區/小組。<br>
+              2. 若無小組，請在選項中選擇「我還沒有小組」或「我沒有天包店」。
+            </p>
+            <div>
+              <label for="f-category" class="block text-sm font-medium text-ink mb-1.5">請選擇所屬牧區/小組類別 <span class="text-red-500">*</span></label>
+              <select id="f-category" required onchange="onCategoryChange()"
+                class="w-full px-4 py-2.5 rounded-xl border border-sand bg-white focus:outline-none focus:ring-2 focus:ring-goldLight">
+                <option value="">-- 請選擇類別 --</option>
+                <option value="家庭弟兄">家庭弟兄</option>
+                <option value="家庭姊妹">家庭姊妹</option>
+                <option value="社青">社青</option>
+                <option value="學青">學青</option>
+                <option value="兒主">兒主</option>
+              </select>
+            </div>
+
+            <div id="group-selector-wrap" class="hidden space-y-2.5">
+              <label for="f-group" class="block text-sm font-medium text-ink">所屬牧區/小組 <span class="text-red-500">*</span></label>
+              <input type="text" id="f-group-search" oninput="renderGroupOptions()" placeholder="輸入關鍵字篩選（例如：牧區名、組長名或編碼）"
+                class="w-full px-3.5 py-2 text-sm rounded-lg border border-sand bg-white focus:outline-none focus:ring-2 focus:ring-goldLight">
+              <select id="f-group" required
+                class="w-full px-4 py-2.5 rounded-xl border border-sand bg-white focus:outline-none focus:ring-2 focus:ring-goldLight">
+              </select>
+            </div>
+          </div>
+
+          <!-- 聯絡電話 -->
+          <div>
+            <label for="f-phone" class="block text-sm font-medium text-ink mb-1">受洗者連絡電話 <span class="text-red-500">*</span></label>
+            <p class="text-xs text-muted mb-1.5">※兒童報名受洗，請留【父母姓名及父母手機】（格式範例：0919610152）</p>
+            <input type="text" id="f-phone" required placeholder="請輸入聯絡電話"
+              class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/40 focus:outline-none focus:ring-2 focus:ring-goldLight">
+          </div>
+
+          <!-- 兒童年級（選擇兒主時顯示） -->
+          <div id="child-grade-wrap" class="hidden">
+            <label for="f-grade" class="block text-sm font-medium text-ink mb-1.5">兒童年級</label>
+            <input type="text" id="f-grade" placeholder="例如：小三、大班"
+              class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/40 focus:outline-none focus:ring-2 focus:ring-goldLight">
+          </div>
+
+          <!-- 基要真理與經歷神營會（成人/學生填寫，兒童自動略過） -->
+          <div id="adult-questions-wrap" class="space-y-4">
+            <div class="bg-cream/60 border border-sand rounded-xl p-4 sm:p-5 space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-ink mb-1.5">是否參加過經歷神營會？ <span class="text-red-500">*</span></label>
+                <div class="flex gap-6 py-1">
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="encounter" value="是" onchange="updateTruthHint()" class="accent-gold w-4 h-4">
+                    <span>是</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="encounter" value="否" onchange="updateTruthHint()" class="accent-gold w-4 h-4">
+                    <span>否</span>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-ink mb-1.5">區長是否和你談過基要真理？ <span class="text-red-500">*</span></label>
+                <div class="flex gap-6 py-1">
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="truthTalk" value="是" onchange="updateTruthHint()" class="accent-gold w-4 h-4">
+                    <span>是</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="truthTalk" value="否" onchange="updateTruthHint()" class="accent-gold w-4 h-4">
+                    <span>否</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 基要真理動態提示框 -->
+          <div id="truth-hint-box" class="hidden rounded-xl p-4 text-sm sm:text-base font-medium border"></div>
+
+          <!-- 其他備註 -->
+          <div>
+            <label for="f-note" class="block text-sm font-medium text-ink mb-1">其他備註</label>
+            <p class="text-xs text-muted mb-1.5">如需點水禮、特別狀況或其他狀況說明</p>
+            <textarea id="f-note" rows="3" placeholder="若無可留白"
+              class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/40 focus:outline-none focus:ring-2 focus:ring-goldLight"></textarea>
+          </div>
+
+          <!-- 按鈕 -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="button" onclick="goToStep(1)"
+              class="w-full sm:w-1/3 py-3 rounded-full border border-sand text-muted hover:bg-sand/50 font-medium transition">
+              返回首頁
+            </button>
+            <button type="submit"
+              class="w-full sm:w-2/3 py-3 rounded-full bg-gold hover:bg-goldLight text-white font-bold transition shadow-md">
+              下一步：確認資料
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 階段三：確認資料與受洗資訊 -->
+    <section id="step-3" class="hidden step-fade space-y-6">
+      <div class="bg-white border border-sand rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="text-center">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold mb-2">請確認您的受洗資訊與報名資料</h2>
+          <p class="text-sm text-muted">確認無誤後，請點擊下方「確認送出報名」。</p>
+        </div>
+
+        <!-- 對應分堂受洗資訊（僅顯示所選分堂） -->
+        <div id="confirm-campus-info" class="bg-cream border border-goldLight/40 rounded-xl p-5 text-sm sm:text-base text-ink leading-relaxed whitespace-pre-line"></div>
+
+        <!-- 報名資料總覽 -->
+        <div id="confirm-summary" class="border border-sand rounded-xl divide-y divide-sand text-sm sm:text-base"></div>
+
+        <!-- 按鈕區 -->
+        <div id="confirm-actions" class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button type="button" onclick="goToStep(2)"
+            class="w-full sm:w-1/3 py-3 rounded-full border border-gold text-gold hover:bg-sand/50 font-medium transition">
+            我要修改
+          </button>
+          <button type="button" id="btn-final-submit" onclick="submitRegistration()"
+            class="w-full sm:w-2/3 py-3 rounded-full bg-gold hover:bg-goldLight text-white font-bold transition shadow-md">
+            確認送出報名
+          </button>
+        </div>
+
+        <!-- 完成訊息 -->
+        <div id="submit-success" class="hidden text-center py-4 space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 text-2xl font-bold">✓</div>
+          <h3 class="font-serif text-xl font-bold text-ink">我們已收到您回覆的表單！</h3>
+          <p class="text-sm sm:text-base text-muted">請您再次確認上方分堂受洗資訊，上帝祝福您～</p>
+          <button type="button" onclick="resetToHome()"
+            class="px-8 py-2.5 rounded-full bg-gold text-white hover:bg-goldLight font-medium transition">
+            回到首頁
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="w-full border-t border-sand bg-sand/40 py-8 px-4 text-center space-y-2 mt-12">
+    <p id="footer-line1" class="font-serif text-sm sm:text-base font-bold text-ink tracking-wider">CHANGE LIFE CHURCH</p>
+    <p id="footer-line2" class="text-xs sm:text-sm text-muted">社團法人中華基督教使人生命改變的教會</p>
+    <p id="footer-line3" class="text-xs sm:text-sm text-muted">聯繫電話：(02)2251-5597</p>
+    <div class="pt-3">
+      <button type="button" onclick="openAdminLogin()"
+        class="text-xs text-muted/70 hover:text-gold underline underline-offset-4 transition">
+        管理者介面
+      </button>
+    </div>
+  </footer>
+
+  <!-- 彈窗：查看目前報名狀況（個資遮罩） -->
+  <div id="status-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-sand rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-sand">
+        <div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-gold">目前報名狀況</h3>
+          <p id="status-source-note" class="text-xs text-muted mt-0.5">為保護個資，已隱藏生日、手機並遮罩姓名第二字。</p>
+        </div>
+        <button type="button" onclick="closeStatusModal()" class="text-muted hover:text-ink text-2xl leading-none px-2">&times;</button>
+      </div>
+      <div class="p-4 sm:p-6 overflow-y-auto flex-grow">
+        <div id="status-loading" class="hidden text-center py-8 text-muted text-sm">正在載入最新名單...</div>
+        <div id="status-empty" class="hidden text-center py-8 text-muted text-sm">目前尚無報名紀錄。</div>
+        <div class="overflow-x-auto">
+          <table id="status-table" class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-sand text-gold font-medium">
+                <th class="py-2.5 px-3">姓名</th>
+                <th class="py-2.5 px-3">受洗地點</th>
+                <th class="py-2.5 px-3">牧區類別</th>
+                <th class="py-2.5 px-3">牧區／小組</th>
+              </tr>
+            </thead>
+            <tbody id="status-tbody" class="divide-y divide-sand/60"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="px-6 py-3 border-t border-sand text-right">
+        <button type="button" onclick="closeStatusModal()"
+          class="px-6 py-2 rounded-full bg-sand text-ink hover:bg-goldLight/20 text-sm font-medium transition">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗：管理者密碼登入 -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+    <div class="bg-white border border-sand rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 class="font-serif text-lg font-bold text-gold text-center">管理者驗證</h3>
+      <p class="text-sm text-muted text-center">請輸入管理密碼以編輯網站資訊</p>
+      <input type="password" id="admin-pwd-input" placeholder="請輸入密碼"
+        onkeydown="if(event.key==='Enter') verifyAdminLogin()"
+        class="w-full px-4 py-2.5 rounded-xl border border-sand bg-cream/40 focus:outline-none focus:ring-2 focus:ring-goldLight text-center">
+      <p id="admin-pwd-err" class="hidden text-xs text-red-600 text-center">密碼錯誤，請重新輸入。</p>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeAdminLogin()"
+          class="w-1/2 py-2.5 rounded-full border border-sand text-muted text-sm font-medium">取消</button>
+        <button type="button" onclick="verifyAdminLogin()"
+          class="w-1/2 py-2.5 rounded-full bg-gold text-white text-sm font-bold">登入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗：管理者編輯介面 -->
+  <div id="admin-editor-modal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white border border-sand rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-sand">
+        <div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-gold">管理者介面</h3>
+          <p id="admin-last-updated" class="text-xs text-muted mt-0.5">最後修正日期：尚未修改（預設值）</p>
+        </div>
+        <button type="button" onclick="closeAdminEditor()" class="text-muted hover:text-ink text-2xl leading-none px-2">&times;</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-grow text-sm">
+        <!-- 1. 受洗日期與時間（星期日/六自動連動） -->
+        <div class="bg-cream/60 border border-sand rounded-xl p-4 space-y-3">
+          <p class="font-bold text-ink">1. 受洗日期與時間（輸入週日／週六自動代入預設時程）</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-muted mb-1">受洗日期（例：2027/3/28(日)）</label>
+              <input type="text" id="adm-date" oninput="autoFillScheduleByDay()"
+                class="w-full px-3 py-2 rounded-lg border border-sand bg-white">
+            </div>
+            <div>
+              <label class="block text-xs text-muted mb-1">受洗時間（例：下午14:30）</label>
+              <input type="text" id="adm-time"
+                class="w-full px-3 py-2 rounded-lg border border-sand bg-white">
+            </div>
+          </div>
+          <p id="adm-auto-msg" class="hidden text-xs text-emerald-700 font-medium"></p>
+        </div>
+
+        <!-- 2. 標題與個資聲明 -->
+        <div class="bg-cream/60 border border-sand rounded-xl p-4 space-y-3">
+          <p class="font-bold text-ink">2. 網站標題與個資聲明</p>
+          <div>
+            <label class="block text-xs text-muted mb-1">主標題</label>
+            <input type="text" id="adm-title"
+              class="w-full px-3 py-2 rounded-lg border border-sand bg-white">
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">個資保護聲明</label>
+            <textarea id="adm-privacy" rows="3"
+              class="w-full px-3 py-2 rounded-lg border border-sand bg-white"></textarea>
+          </div>
+        </div>
+
+        <!-- 3. 江翠／新莊受洗資訊 -->
+        <div class="bg-cream/60 border border-sand rounded-xl p-4 space-y-2">
+          <p class="font-bold text-ink">3. 江翠／新莊受洗資訊（在江子翠受洗）</p>
+          <textarea id="adm-info-jc" rows="6"
+            class="w-full px-3 py-2 rounded-lg border border-sand bg-white"></textarea>
+        </div>
+
+        <!-- 4. 林口受洗資訊 -->
+        <div class="bg-cream/60 border border-sand rounded-xl p-4 space-y-2">
+          <p class="font-bold text-ink">4. 林口受洗資訊（在林口受洗）</p>
+          <textarea id="adm-info-lk" rows="6"
+            class="w-full px-3 py-2 rounded-lg border border-sand bg-white"></textarea>
+        </div>
+
+        <!-- 6. 手動編輯／貼上牧區與小組清單 -->
+        <div class="bg-cream/60 border border-sand rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-ink">6. 牧區／小組清單（手動編輯／複製貼上）</p>
+              <p class="text-xs text-muted">請「一行一個小組」，可直接從試算表複製整欄貼上。</p>
+            </div>
+            <button type="button" onclick="resetGroupData()"
+              class="px-3 py-1.5 rounded-lg border border-sand bg-white text-xs text-muted hover:text-ink">
+              還原預設清單
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-medium text-ink mb-1">家庭弟兄</label>
+              <textarea id="adm-grp-brother" rows="5" class="w-full px-3 py-2 rounded-lg border border-sand bg-white font-mono"></textarea>
+            </div>
+            <div>
+              <label class="block font-medium text-ink mb-1">家庭姊妹</label>
+              <textarea id="adm-grp-sister" rows="5" class="w-full px-3 py-2 rounded-lg border border-sand bg-white font-mono"></textarea>
+            </div>
+            <div>
+              <label class="block font-medium text-ink mb-1">社青</label>
+              <textarea id="adm-grp-ya" rows="5" class="w-full px-3 py-2 rounded-lg border border-sand bg-white font-mono"></textarea>
+            </div>
+            <div>
+              <label class="block font-medium text-ink mb-1">學青</label>
+              <textarea id="adm-grp-youth" rows="5" class="w-full px-3 py-2 rounded-lg border border-sand bg-white font-mono"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-medium text-ink mb-1">兒主</label>
+              <textarea id="adm-grp-child" rows="4" class="w-full px-3 py-2 rounded-lg border border-sand bg-white font-mono"></textarea>
+            </div>
+          </div>
+          <p id="adm-csv-status" class="hidden text-xs text-emerald-700 font-medium"></p>
+        </div>
+
+        <!-- 7. Google 試算表 Apps Script 串接網址 -->
+        <div class="bg-cream/60 border border-sand rounded-xl p-4 space-y-2">
+          <p class="font-bold text-ink">7. Google 試算表（Apps Script）串接設定</p>
+          <p class="text-xs text-muted">貼上部署後的 Web App 網址，即可同步寫入報名表並於「查看目前報名狀況」即時顯示名單。</p>
+          <input type="url" id="adm-sheets-url" placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3 py-2 rounded-lg border border-sand bg-white text-xs">
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-sand flex flex-wrap justify-between gap-3">
+        <button type="button" onclick="resetSiteConfig()"
+          class="px-4 py-2 rounded-full border border-sand text-muted hover:text-red-600 text-xs sm:text-sm">
+          還原全部預設值
+        </button>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeAdminEditor()"
+            class="px-5 py-2 rounded-full border border-sand text-muted text-sm font-medium">取消</button>
+          <button type="button" onclick="saveAdminConfig()"
+            class="px-6 py-2 rounded-full bg-gold hover:bg-goldLight text-white text-sm font-bold shadow-sm">
+            發布並更新全站
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示訊息 Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-sm px-5 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    // ===== 預設牧區／小組資料 =====
+    const DEFAULT_GROUPS = {
+      "家庭弟兄": [
+        "我還沒有小組",
+        "AA201.壯安牧區-鳴群小組","AA202.壯安牧區-群福小組","AA203.壯安牧區-立偉小組","AA204.壯安牧區-秋男小組","AA205.壯安牧區-可業小組",
+        "AA301.智康泰源牧區-基明小組","AA302.智康泰源牧區-來峯小組","AA303.智康泰源牧區-廷智小組","AA304.智康泰源牧區-俊翰小組","AA305.智康泰源牧區-一正小組","AA306.智康泰源牧區-祿欽小組","AA307.智康泰源牧區-榮雄小組",
+        "AA401.昭榮牧區-肇銓小組","AA403.昭榮牧區-裕祥小組","AA404.昭榮牧區-唐憲小組",
+        "AA601.信豪牧區-越祥(新莊加樂)小組","AA602.信豪牧區-信豪(新莊加樂)小組",
+        "AB101.益修純婷牧區-Paul銘章(林口)小組","AB102.益修純婷牧區-益修(林口)小組","AB103.益修純婷牧區-偉恩(林口)小組","AB104.益修純婷牧區-以文(林口)小組","AB105.益修純婷牧區-偉克(林口)小組","AB106.益修純婷牧區-元叔(林口加樂)小組",
+        "AC101.永健牧區-永健小組","AC102.永健牧區-誌雄小組","AC103.永健牧區-松筠(蘆洲三重)小組","AC105.永健牧區-培榮/水龍((加樂)小組","AC106.永健牧區-挺挺小組","AC107.永健牧區-錦隆小組","AC108.永健牧區-文泉小組",
+        "AC201.瑞嘉牧區-瑞嘉小組","AC202.瑞嘉牧區-本憲小組","AC203.瑞嘉牧區-爭岳小組","AC204.瑞嘉牧區-仁志小組",
+        "AD101.文雄牧區-成浩(新莊)小組","AD102.文雄牧區-順發(新莊)小組","AD103.文雄牧區-志宏(新莊)小組","AD104.文雄牧區-緯程(新莊)小組","AD105.文雄牧區-文賓(新莊)小組","AD106.文雄牧區-志展(新莊)小組",
+        "AD201.博茹牧區-凱祥(新莊)小組","AD202.博茹牧區-越祥(新莊)小組","AD203.博茹牧區-彥帆(新莊)小組","AD204.博茹牧區-繼堯(新莊)小組","AD205.博茹牧區-亞瑋(新莊)小組",
+        "AE101.瑞賢牧區-家駿小組","AE102.瑞賢牧區-奕華小組","AE103.瑞賢牧區-棟材小組","AE104.瑞賢牧區-育融小組",
+        "AE201.子訓牧區-子訓小組","AE202.子訓牧區-黃祈小組","AE203.子訓牧區-裕霖小組"
+      ],
+      "家庭姊妹": [
+        "我還沒有小組",
+        "BA101.佳琦牧區-雯閔小組","BA104.佳琦牧區-秀琴小組","BA106.佳琦牧區-怡庭小組",
+        "BB302.Sophie牧區-純敏小組","BB303.Sophie牧區-秀寬小組","BB304.Sophie牧區-雁南小組","BB305.Sophie牧區-文馨小組","BB307.Sophie牧區-怡萍小組","BB308.Sophie牧區-俐婷小組","BB309.Sophie牧區-玉惠小組","BB310.Sophie牧區-淑惠小組",
+        "BB401.尹遴牧區-小燕小組","BB403.尹遴牧區-婉君小組","BB406.尹遴牧區-晶婷小組","BB407.尹遴牧區-懷玲小組","BB408.尹遴牧區-苡鳳小組",
+        "BB501.玉燕牧區-鈺卿小組","BB503.玉燕牧區-欣怡小組","BB504.玉燕牧區-淑如小組","BB506.玉燕牧區-雯羽小組","BB507.玉燕牧區-逸瑄小組","BB508.玉燕牧區-燕玲小組",
+        "BB702.靖珍牧區-貴英小組","BB703.靖珍牧區-麗君小組","BB704.靖珍牧區-秀娟小組","BB705.靖珍牧區-靖珍(白天)小組","BB706.靖珍牧區-沛芝小組","BB707.靖珍牧區-郁芬小組","BB708.靖珍牧區-小君小組",
+        "BB801.德蘭牧區-德蘭小組","BB802.德蘭牧區-雅茹小組","BB803.德蘭牧區-翔雲小組",
+        "BC101.瑜芳牧區-佩紜小組","BC102.瑜芳牧區-美莉小組","BC103.瑜芳牧區-雪屏小組","BC105.瑜芳牧區-燕梅小組","BC108.瑜芳牧區-靜宜小組","BC109.瑜芳牧區-君穎小組","BC110.瑜芳牧區-慈怡小組",
+        "BC301.宗雯牧區-珮君小組","BC302.宗雯牧區-偉琦小組","BC303.宗雯牧區-張儀小組","BC304.宗雯牧區-愛英小組","BC305.宗雯牧區-如寧小組","BC306.宗雯牧區-邁儀小組","BC307.宗雯牧區-望漪小組",
+        "BC401.妍蓉牧區-涵茹小組","BC402.妍蓉牧區-玫伶小組","BC403.妍蓉牧區-語喬小組","BC404.妍蓉牧區-晴薷小組","BC405.妍蓉牧區-素嬌小組",
+        "BC501.郁盈牧區-郁盈小組","BC502.郁盈牧區-美娟小組","BC503.郁盈牧區-艾倫小組",
+        "BH201.華薇牧區-華薇小組","BH202.華薇牧區-永蕙小組","BH203.華薇牧區-雨軒小組","BH204.華薇牧區-莉莉小組","BH205.華薇牧區-雅琴小組","BH206.華薇牧區-雅甄小組","BH207.華薇牧區-俊岑小組",
+        "BH301.如玉牧區-如玉小組","BH302.如玉牧區-美青小組","BH303.如玉牧區-桂芳小組","BH304.如玉牧區-靜怡小組",
+        "BJ101.雁鴻牧區-唯甄小組","BJ102.雁鴻牧區-彥卿小組","BJ103.雁鴻牧區-川子小組","BJ105.雁鴻牧區-以凡小組",
+        "BJ201.玉花牧區-玉花小組","BJ202.玉花牧區-惠娟小組","BJ203.玉花牧區-佳珍小組","BJ204.玉花牧區-庭瑄小組",
+        "BF101.金芳牧區-惠玲(加樂)小組","BF102.金芳牧區-美鈴(加樂)小組","BF103.金芳牧區-美燕(加樂)小組","BF104.金芳牧區-家玲(加樂)小組","BF105.金芳牧區-淑美(加樂)小組","BF106.金芳牧區-月嬌(加樂)小組","BF107.金芳牧區-文菽(加樂)小組",
+        "BF201.翊婕牧區-翊婕(加樂)小組","BF202.翊婕牧區-文寶(加樂)小組","BF203.翊婕牧區-春梅(加樂)小組",
+        "BF301.菡翎牧區-菡翎(加樂)小組","BF302.菡翎牧區-曉艾(加樂)小組","BF303.菡翎牧區-夢凌(加樂)小組","BF304.菡翎牧區-瑞君(加樂)小組",
+        "BD101.淑華牧區-玉潔(新莊)小組","BD102.淑華牧區-淑華(新莊)小組","BD103.淑華牧區-秋妏(新莊)小組","BD107.淑華牧區-秀惠(新莊)小組",
+        "BD501.書慧牧區-書慧(新莊)小組","BD502.書慧牧區-秀淩(新莊)小組","BD503.書慧牧區-欣樺(新莊)小組",
+        "BD201.婉玲牧區-亞蘭(新莊)小組","BD202.婉玲牧區-惠玲(新莊)小組","BD203.婉玲牧區-瓊慧(新莊)小組","BD204.婉玲牧區-詩音(新莊)小組","BD205.婉玲牧區-思潔(新莊)小組",
+        "BD301.凱莉牧區-舞鳳(新莊)小組","BD302.凱莉牧區-曉梅(新莊)小組","BD303.凱莉牧區-佩蓉(新莊)小組","BD304.凱莉牧區-貞禎(新莊)小組","BD305.凱莉牧區-皓哲(新莊)小組","BD306.凱莉牧區-芷芳(新莊)小組","BD307.凱莉牧區-韻如(新莊)小組",
+        "BD401.秋琴牧區-素娟(新莊)小組","BD402.秋琴牧區-玉霞(新莊)小組","BD403.秋琴牧區-范悅(新莊)小組","BD404.秋琴牧區-家妤(新莊)小組","BD405.秋琴牧區-美雲(新莊)小組","BD406.秋琴牧區-嘉蕙(新莊)小組",
+        "BE101.茁華牧區-月盆(新莊加樂)小組","BE102.茁華牧區-美嬌(新莊加樂)小組","BE103.茁華牧區-雅信(新莊加樂)小組","BE104.茁華牧區-李玄(新莊加樂)小組","BE105.茁華牧區-智美(新莊加樂)小組","BE106.茁華牧區-美英(新莊加樂)小組","BE107.茁華牧區-淑娟(新莊加樂)小組",
+        "BI101.燕菁牧區-詩畔(新莊)小組","BI102.燕菁牧區-馨傑(新莊)小組",
+        "BG101.益修純婷牧區-必秀(林口)小組","BG102.益修純婷牧區-輔君(林口)小組","BG103.益修純婷牧區-純婷(林口)小組","BG104.益修純婷牧區-巧玲(林口)小組","BG105.益修純婷牧區-劍珠(林口)小組","BG106.益修純婷牧區-怡君(林口)小組","BG107.益修純婷牧區-文儀(林口)小組","BG108.益修純婷牧區-蘊玉(林口)小組","BG109.益修純婷牧區-孋姿(林口加樂)小組","BG110.益修純婷牧區-麗娟(林口加樂)小組"
+      ],
+      "社青": [
+        "我還沒有小組",
+        "CA101.璟佑牧區-稏倫小組","CA102.璟佑牧區-祐嘉小組","CA103.璟佑牧區-秉恩小組","CA104.璟佑牧區-家豪小組",
+        "CA201.彥伯牧區-學洋小組","CA203.彥伯牧區-政憲小組","CA204.彥伯牧區-佳翰小組",
+        "CA301.漢威牧區-建宇小組","CA303.漢威牧區-威勛小組","CA304.漢威牧區-忠雄小組","CA307.漢威牧區-啟宏小組","CA308.漢威牧區-書豪小組",
+        "CA401.信豪牧區-英喆(新莊)小組","CA402.信豪牧區-朝翔(新莊)小組","CA403.信豪牧區-悅祈(新莊)小組",
+        "CB101.益修純婷牧區-智煜(林口社青)小組","CB102.益修純婷牧區-煥義(林口社青)小組",
+        "DA102.燕菁牧區-文冠(新莊)小組","DA103.燕菁牧區-俞佳(新莊)小組","DA105.燕菁牧區-寶梅(新莊)小組","DA106.燕菁牧區-琇芬(新莊)小組",
+        "DB101.慧君牧區-慧君(林口社青)小組","DB102.慧君牧區-年芮(林口社青)小組","DB103.慧君牧區-可欣(林口社青)小組",
+        "DC101.名君牧區-名君(白天)小組","DC102.名君牧區-文雅小組","DC103.名君牧區-盈汝小組","DC104.名君牧區-名君(週六下午)小組","DC105.名君牧區-之穎小組","DC106.名君牧區-婷波小組",
+        "DC201.奕芬牧區-芷萍小組","DC202.奕芬牧區-沛澄小組","DC203.奕芬牧區-家慈小組","DC204.奕芬牧區-紀如小組","DC205.奕芬牧區-奕芬小組",
+        "DD201.淑珠牧區-淑珠小組","DD202.淑珠牧區-鄭瑜小組","DD203.淑珠牧區-薏翎小組",
+        "DE101.欣芳牧區-欣芳(週二)小組","DE102.欣芳牧區-宜君小組","DE103.欣芳牧區-宇新小組","DE104.欣芳牧區-莛雅小組","DE105.欣芳牧區-婉萱小組","DE106.欣芳牧區-霈縈小組",
+        "DE201.莛喻牧區-雅慧小組","DE202.莛喻牧區-雅惠小組","DE204.莛喻牧區-才瑋小組"
+      ],
+      "學青": [
+        "我還沒有小組",
+        "EA101.大專冠綸牧區-樂研/德珊小組","EA103.大專冠綸牧區-綺珮/芷聿小組","EA104.大專冠綸牧區-彥修/雅雯小組","EA108.大專冠綸牧區-采霓(新莊)小組","EA109.大專冠綸牧區-沐頷/吟珍小組","EA110.大專冠綸牧區-敏禎/暐哲(新莊)小組",
+        "EA401.大專信義牧區-曉嵐/筱恩小組","EA402.大專信義牧區-岩次/秉宜小組","EA403.大專信義牧區-信義/詠新小組",
+        "EB101.高中羅苹牧區-苡瑄/恕帆小組","EB102.高中羅苹牧區-若晴/承翰小組","EB103.高中羅苹牧區-奕瑄/詠捷小組","EB105.高中羅苹牧區-黃敏/苡捷小組","EB106.高中羅苹牧區-亮吟/翊瑒(新莊)小組","EB107.高中羅苹牧區-莉茵/哲睿(新莊)小組","EB108.高中羅苹牧區-之緯(林口)小組",
+        "EB301.高中廷宗牧區-宜蓁/莉媞小組","EB302.高中廷宗牧區-昱琪/毅恩小組","EB303.高中廷宗牧區-翰霖/亮臻小組","EB304.高中廷宗牧區-孟蔚/姵瑱小組",
+        "EC104.國中彥蒲牧區-慧榆/睿閎小組","EC105.國中彥蒲牧區-庭妍/裕森小組","EC106.國中彥蒲牧區-旻佑/莘羚小組","EC113.國中彥蒲牧區-彥蒲週日小組",
+        "EC201.國中絜安牧區-絜安/以樂小組","EC202.國中絜安牧區-啟源/詠華小組","EC203.國中絜安牧區-正霖/子璐小組",
+        "EC301.國中崴丞牧區-崴丞/庭榕小組","EC302.國中崴丞牧區-厚翎/秉翰小組","EC303.國中崴丞牧區-權倫/子恩小組",
+        "EC401.國中彥蒲牧區-庭婷/庭毅(新莊)小組","EC402.國中彥蒲牧區-詠盈/恕驊(新莊)小組","EC403.國中彥蒲牧區-佳霖/宜雯(新莊)小組",
+        "EC501.國中彥蒲牧區-羽璇(林口)小組",
+        "ED101.社青玟鑌牧區-玟鑌/欣霖小組","ED102.社青玟鑌牧區-權倫/心瑀小組","ED103.社青玟鑌牧區-根廣/禹葳小組","ED104.社青玟鑌牧區-宗翰/怡君小組",
+        "ED201.社青湘文牧區-湘文小組","ED202.社青湘文牧區-和容小組","ED203.社青湘文牧區-東易/詠聆小組","ED204.社青湘文牧區-廉鈞/鈺涵小組"
+      ],
+      "兒主": [
+        "我沒有天包店",
+        "FA101.兒主-師母店","FA102.兒主-季瑜店","FA103.兒主-桂芳店","FA104.兒主-盈君店","FA105.兒主-孟璁店","FA106.兒主-詩妤店","FA107.兒主-慧君店",
+        "FA109.兒主-宜興/伯豪店","FA110.兒主-金山店","FA112.兒主-秋男/怡庭店","FA113.兒主-幸玫店","FA114.兒主-健誠店","FA116.兒主-建賢店","FA117.兒主-德陽店",
+        "FA118.兒主-婉玉/嘉宏店","FA119.兒主-舒芸店","FA120.兒主-雅雲店","FA121.兒主-榮中店","FA122.兒主-明僥/郁潔店","FA123.兒主-惠美店","FA124.兒主-元叔/娟娟店","FA125.兒主-美娟店"
+      ]
+    };
+
+    // ===== 預設網站設定 =====
+    const DEFAULT_CONFIG = {
+      date: "2027/3/28(日)",
+      time: "下午14:30",
+      subtitle: "CHANGE LIFE CHURCH",
+      title: "2027/3/28(日)受洗禮拜報名",
+      privacy: "本表個人資料將作建檔處理，並於日後會務活動運作之目的內，由教會及同工作為聯絡通訊、關懷及相關合理運用。我們會盡善良管理人責任，妥善保管資料，避免外洩或不當用途之使用。",
+      infoJc: "A.【江翠/新莊受洗資訊】(在江子翠受洗)\n一、受洗時間：3/28(日)下午14:30\n二、請於受洗當日下午14:00，在江翠主會堂台前處報到。\n三、請身穿深色衣物並攜帶由裡到外換洗衣物一套、毛巾、拖鞋。\n四、需上基要真理課程：\n　　當天13:40至兒主教室，找栗牧師報到\n　　兒童請至幼主教室找宜興長老報到",
+      infoLk: "B.【林口受洗資訊】(在林口受洗)\n一、受洗時間：3/28(日)下午14:30\n二、請於受洗當日下午14:00，在林口主會堂「鋼琴前」座位區報到。\n三、請身穿深色衣物並攜帶由裡到外換洗衣物一套、毛巾、拖鞋。\n四、需上基要真理課程者：\n　　請當天下午13:45至林口教會二樓會議室，找益修牧師報到。",
+      jcTruthTime: "13:40",
+      lkTruthTime: "13:45",
+      sheetsUrl: "",
+      lastUpdated: ""
+    };
+
+    const STORAGE_CONFIG = "clc_baptism_config_v2";
+    const STORAGE_GROUPS = "clc_baptism_groups_v1";
+    const STORAGE_REGS = "clc_baptism_regs_v2";
+    const STORAGE_FONT = "clc_baptism_font_v1";
+
+    let siteConfig = loadConfig();
+    let groupData = loadGroups();
+    let pendingFormData = null;
+
+    // ===== 長輩友善：字體大小切換 =====
+    function setFontSize(size) {
+      const html = document.documentElement;
+      html.classList.remove("font-lg", "font-xl");
+      if (size === "lg") html.classList.add("font-lg");
+      if (size === "xl") html.classList.add("font-xl");
+
+      const btnMap = {
+        normal: document.getElementById("font-btn-normal"),
+        lg: document.getElementById("font-btn-lg"),
+        xl: document.getElementById("font-btn-xl")
+      };
+      Object.entries(btnMap).forEach(([k, btn]) => {
+        if (!btn) return;
+        if (k === size) {
+          btn.className = "px-2.5 py-1 rounded-full text-xs font-medium border border-gold bg-gold text-white transition";
+        } else {
+          btn.className = "px-2.5 py-1 rounded-full text-xs font-medium border border-sand bg-white text-ink hover:bg-sand/60 transition";
+        }
+      });
+      localStorage.setItem(STORAGE_FONT, size);
+    }
+
+    function loadConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_CONFIG));
+        return saved ? { ...DEFAULT_CONFIG, ...saved } : { ...DEFAULT_CONFIG };
+      } catch {
+        return { ...DEFAULT_CONFIG };
+      }
+    }
+
+    function loadGroups() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_GROUPS));
+        return saved ? saved : JSON.parse(JSON.stringify(DEFAULT_GROUPS));
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_GROUPS));
+      }
+    }
+
+    function applySiteConfig() {
+      document.getElementById("site-subtitle").textContent = siteConfig.subtitle || "CHANGE LIFE CHURCH";
+      document.getElementById("site-title").textContent = siteConfig.title;
+      document.title = (siteConfig.subtitle || "CHANGE LIFE CHURCH") + " | " + siteConfig.title;
+      document.getElementById("privacy-text").textContent = siteConfig.privacy;
+      document.getElementById("info-jc").textContent = siteConfig.infoJc;
+      document.getElementById("info-lk").textContent = siteConfig.infoLk;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    // ===== 首頁分堂切換 =====
+    function switchCampusTab(tab) {
+      const tabJc = document.getElementById("tab-jc");
+      const tabLk = document.getElementById("tab-lk");
+      const infoJc = document.getElementById("info-jc");
+      const infoLk = document.getElementById("info-lk");
+      if (tab === "jc") {
+        tabJc.className = "px-5 py-2.5 rounded-full text-sm sm:text-base font-medium transition bg-gold text-white shadow-sm";
+        tabLk.className = "px-5 py-2.5 rounded-full text-sm sm:text-base font-medium transition bg-sand text-ink hover:bg-goldLight/20";
+        infoJc.classList.remove("hidden");
+        infoLk.classList.add("hidden");
+      } else {
+        tabLk.className = "px-5 py-2.5 rounded-full text-sm sm:text-base font-medium transition bg-gold text-white shadow-sm";
+        tabJc.className = "px-5 py-2.5 rounded-full text-sm sm:text-base font-medium transition bg-sand text-ink hover:bg-goldLight/20";
+        infoLk.classList.remove("hidden");
+        infoJc.classList.add("hidden");
+      }
+    }
+
+    // ===== 階段切換 =====
+    function goToStep(step) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById("step-" + n).classList.toggle("hidden", n !== step);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ===== 牧區／小組連動與搜尋 =====
+    function onCategoryChange() {
+      const cat = document.getElementById("f-category").value;
+      const wrap = document.getElementById("group-selector-wrap");
+      const childGradeWrap = document.getElementById("child-grade-wrap");
+      const adultWrap = document.getElementById("adult-questions-wrap");
+      const encInputs = document.querySelectorAll('input[name="encounter"]');
+      const talkInputs = document.querySelectorAll('input[name="truthTalk"]');
+
+      if (!cat) {
+        wrap.classList.add("hidden");
+        childGradeWrap.classList.add("hidden");
+        adultWrap.classList.remove("hidden");
+        encInputs.forEach(i => i.required = true);
+        talkInputs.forEach(i => i.required = true);
+        updateTruthHint();
+        return;
+      }
+
+      wrap.classList.remove("hidden");
+      document.getElementById("f-group-search").value = "";
+      renderGroupOptions();
+
+      if (cat === "兒主") {
+        childGradeWrap.classList.remove("hidden");
+        adultWrap.classList.add("hidden");
+        encInputs.forEach(i => { i.required = false; i.checked = false; });
+        talkInputs.forEach(i => { i.required = false; i.checked = false; });
+      } else {
+        childGradeWrap.classList.add("hidden");
+        document.getElementById("f-grade").value = "";
+        adultWrap.classList.remove("hidden");
+        encInputs.forEach(i => i.required = true);
+        talkInputs.forEach(i => i.required = true);
+      }
+      updateTruthHint();
+    }
+
+    function renderGroupOptions() {
+      const cat = document.getElementById("f-category").value;
+      const keyword = (document.getElementById("f-group-search").value || "").trim().toLowerCase();
+      const select = document.getElementById("f-group");
+      const list = groupData[cat] || [];
+      const filtered = keyword ? list.filter(item => item.toLowerCase().includes(keyword)) : list;
+
+      select.innerHTML = "";
+      if (filtered.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "找不到符合的小組";
+        select.appendChild(opt);
+        return;
+      }
+      filtered.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = item;
+        select.appendChild(opt);
+      });
+    }
+
+    // ===== 基要真理動態提示邏輯 =====
+    function updateTruthHint() {
+      const box = document.getElementById("truth-hint-box");
+      const cat = document.getElementById("f-category").value;
+      const campus = document.querySelector('input[name="campus"]:checked')?.value || "";
+      const enc = document.querySelector('input[name="encounter"]:checked')?.value || "";
+      const talk = document.querySelector('input[name="truthTalk"]:checked')?.value || "";
+
+      if (!campus || !cat) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      const jcT = siteConfig.jcTruthTime || "13:40";
+      const lkT = siteConfig.lkTruthTime || "13:45";
+
+      if (cat === "兒主") {
+        box.className = "rounded-xl p-4 text-sm sm:text-base font-medium border bg-amber-50 border-amber-200 text-amber-900";
+        box.textContent = campus === "林口"
+          ? `請當天下午 ${lkT} 至林口教會二樓會議室，找益修牧師報到。`
+          : `兒童當天 ${jcT} 請至幼主教室，找宜興長老報到。`;
+        box.classList.remove("hidden");
+        return;
+      }
+
+      if (!enc && !talk) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      if (enc === "是" || talk === "是") {
+        box.className = "rounded-xl p-4 text-sm sm:text-base font-medium border bg-emerald-50 border-emerald-200 text-emerald-900";
+        box.textContent = "您可以略過基要真理課程，直接受洗。";
+        box.classList.remove("hidden");
+      } else if (enc === "否" && talk === "否") {
+        box.className = "rounded-xl p-4 text-sm sm:text-base font-medium border bg-amber-50 border-amber-200 text-amber-900";
+        box.textContent = campus === "林口"
+          ? `請當天下午 ${lkT} 至林口教會二樓會議室，找益修牧師報到。`
+          : `您需要參加基要真理課程，請於當日下午 ${jcT} 至江翠兒主教室報到上課。`;
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    // ===== 進入確認畫面 =====
+    function handleReview(e) {
+      e.preventDefault();
+      const cat = document.getElementById("f-category").value;
+      const isChild = cat === "兒主";
+
+      pendingFormData = {
+        "姓名": document.getElementById("f-name").value.trim(),
+        "性別": document.querySelector('input[name="gender"]:checked')?.value || "",
+        "出生年(民國)": document.getElementById("f-byear").value.trim(),
+        "出生月": document.getElementById("f-bmonth").value.trim(),
+        "出生日": document.getElementById("f-bday").value.trim(),
+        "所屬分堂": document.querySelector('input[name="campus"]:checked')?.value || "",
+        "所屬牧區類別": cat,
+        "所屬牧區與小組": document.getElementById("f-group").value,
+        "受洗者連絡電話": document.getElementById("f-phone").value.trim(),
+        "兒童年級": isChild ? document.getElementById("f-grade").value.trim() : "",
+        "是否參加過經歷神營會": isChild ? "否" : (document.querySelector('input[name="encounter"]:checked')?.value || ""),
+        "區長是否談過基要真理": isChild ? "否" : (document.querySelector('input[name="truthTalk"]:checked')?.value || ""),
+        "其他備註": document.getElementById("f-note").value.trim()
+      };
+
+      const campusInfo = pendingFormData["所屬分堂"] === "林口" ? siteConfig.infoLk : siteConfig.infoJc;
+      document.getElementById("confirm-campus-info").textContent = campusInfo;
+
+      const rows = [
+        ["姓名", pendingFormData["姓名"]],
+        ["性別", pendingFormData["性別"]],
+        ["出生日期（民國）", `${pendingFormData["出生年(民國)"]} 年 ${pendingFormData["出生月"]} 月 ${pendingFormData["出生日"]} 日`],
+        ["所屬分堂", pendingFormData["所屬分堂"]],
+        ["所屬牧區類別", pendingFormData["所屬牧區類別"]],
+        ["所屬牧區與小組", pendingFormData["所屬牧區與小組"]],
+        ["受洗者連絡電話", pendingFormData["受洗者連絡電話"]],
+      ];
+      if (isChild) rows.push(["兒童年級", pendingFormData["兒童年級"] || "（未填）"]);
+      rows.push(["是否參加過經歷神營會", pendingFormData["是否參加過經歷神營會"]]);
+      rows.push(["區長是否談過基要真理", pendingFormData["區長是否談過基要真理"]]);
+      if (pendingFormData["其他備註"]) rows.push(["其他備註", pendingFormData["其他備註"]]);
+
+      document.getElementById("confirm-summary").innerHTML = rows.map(([k, v]) =>
+        `<div class="grid grid-cols-3 gap-2 px-4 py-3">
+          <div class="text-muted font-medium">${k}</div>
+          <div class="col-span-2 text-ink break-words">${v}</div>
+        </div>`
+      ).join("");
+
+      document.getElementById("confirm-actions").classList.remove("hidden");
+      document.getElementById("submit-success").classList.add("hidden");
+      goToStep(3);
+    }
+
+    // ===== 送出報名（Netlify Forms + 本機紀錄 + Google 試算表） =====
+    async function submitRegistration() {
+      if (!pendingFormData) return;
+      const btn = document.getElementById("btn-final-submit");
+      btn.disabled = true;
+      btn.textContent = "送出中...";
+
+      const params = new URLSearchParams({ "form-name": "baptism-registration-2026", ...pendingFormData });
+
+      try {
+        // 1. 送出至 Netlify Forms（在 Netlify 環境中會被接收）
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString()
+        }).catch(() => {});
+
+        // 2. 若有設定 Google Apps Script 網址則同步寫入
+        if (siteConfig.sheetsUrl) {
+          fetch(siteConfig.sheetsUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: params.toString()
+          }).catch(() => {});
+        }
+
+        // 3. 儲存於本機供「查看目前報名狀況」即時預覽
+        const localRegs = JSON.parse(localStorage.getItem(STORAGE_REGS) || "[]");
+        localRegs.push({
+          name: pendingFormData["姓名"],
+          campus: pendingFormData["所屬分堂"],
+          category: pendingFormData["所屬牧區類別"],
+          group: pendingFormData["所屬牧區與小組"],
+          note: pendingFormData["其他備註"] || ""
+        });
+        localStorage.setItem(STORAGE_REGS, JSON.stringify(localRegs));
+
+        document.getElementById("confirm-actions").classList.add("hidden");
+        document.getElementById("submit-success").classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "確認送出報名";
+      }
+    }
+
+    function resetToHome() {
+      document.getElementById("baptism-form").reset();
+      document.getElementById("group-selector-wrap").classList.add("hidden");
+      document.getElementById("truth-hint-box").classList.add("hidden");
+      document.getElementById("child-grade-wrap").classList.add("hidden");
+      pendingFormData = null;
+      goToStep(1);
+    }
+
+    // ===== 查看目前報名狀況（個資遮罩） =====
+    function maskName(name) {
+      if (!name) return "";
+      if (name.length === 1) return name;
+      if (name.length === 2) return name[0] + "○";
+      return name[0] + "○" + name.slice(2);
+    }
+
+    async function openStatusModal() {
+      document.getElementById("status-modal").classList.remove("hidden");
+      const tbody = document.getElementById("status-tbody");
+      const loading = document.getElementById("status-loading");
+      const empty = document.getElementById("status-empty");
+      const table = document.getElementById("status-table");
+      const note = document.getElementById("status-source-note");
+
+      tbody.innerHTML = "";
+      empty.classList.add("hidden");
+      table.classList.add("hidden");
+      loading.classList.remove("hidden");
+
+      let rows = [];
+      if (siteConfig.sheetsUrl) {
+        try {
+          const res = await fetch(siteConfig.sheetsUrl);
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            rows = data;
+            note.textContent = "資料來源：Google 試算表即時名單（已隱藏生日、手機並遮罩姓名第二字）";
+          }
+        } catch {
+          rows = JSON.parse(localStorage.getItem(STORAGE_REGS) || "[]");
+          note.textContent = "資料來源：本機報名紀錄（已隱藏生日、手機並遮罩姓名第二字）";
+        }
+      } else {
+        rows = JSON.parse(localStorage.getItem(STORAGE_REGS) || "[]");
+        note.textContent = "資料來源：本機報名紀錄（已隱藏生日、手機並遮罩姓名第二字）";
+      }
+
+      loading.classList.add("hidden");
+      if (rows.length === 0) {
+        empty.classList.remove("hidden");
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const noteText = String(r.note || r["其他備註"] || "");
+        const isSprinkle = noteText.includes("點水禮") || noteText.includes("點水");
+        const nameDisplay = maskName(r.name || "") + (isSprinkle ? ' <span class="text-gold text-xs font-normal">(點水禮)</span>' : "");
+        const campus = String(r.campus || r["所屬分堂"] || "");
+        const location = campus === "林口" ? "林口" : (campus === "江翠" || campus === "新莊" ? "江子翠" : "");
+        return `<tr class="hover:bg-cream/60">
+          <td class="py-2.5 px-3 font-medium text-ink">${nameDisplay}</td>
+          <td class="py-2.5 px-3 text-ink">${location}</td>
+          <td class="py-2.5 px-3 text-muted">${r.category || ""}</td>
+          <td class="py-2.5 px-3 text-ink">${r.group || ""}</td>
+        </tr>`;
+      }).join("");
+      table.classList.remove("hidden");
+    }
+
+    function closeStatusModal() {
+      document.getElementById("status-modal").classList.add("hidden");
+    }
+
+    // ===== 管理者介面 =====
+    function openAdminLogin() {
+      document.getElementById("admin-pwd-input").value = "";
+      document.getElementById("admin-pwd-err").classList.add("hidden");
+      document.getElementById("admin-login-modal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("admin-pwd-input").focus(), 100);
+    }
+
+    function closeAdminLogin() {
+      document.getElementById("admin-login-modal").classList.add("hidden");
+    }
+
+    function verifyAdminLogin() {
+      const pwd = document.getElementById("admin-pwd-input").value;
+      if (pwd === "12250") {
+        closeAdminLogin();
+        openAdminEditor();
+      } else {
+        document.getElementById("admin-pwd-err").classList.remove("hidden");
+      }
+    }
+
+    function openAdminEditor() {
+      document.getElementById("adm-date").value = siteConfig.date;
+      document.getElementById("adm-time").value = siteConfig.time;
+      document.getElementById("adm-title").value = siteConfig.title;
+      document.getElementById("adm-privacy").value = siteConfig.privacy;
+      document.getElementById("adm-info-jc").value = siteConfig.infoJc;
+      document.getElementById("adm-info-lk").value = siteConfig.infoLk;
+      document.getElementById("adm-sheets-url").value = siteConfig.sheetsUrl || "";
+      document.getElementById("adm-grp-brother").value = (groupData["家庭弟兄"] || []).join("\n");
+      document.getElementById("adm-grp-sister").value = (groupData["家庭姊妹"] || []).join("\n");
+      document.getElementById("adm-grp-ya").value = (groupData["社青"] || []).join("\n");
+      document.getElementById("adm-grp-youth").value = (groupData["學青"] || []).join("\n");
+      document.getElementById("adm-grp-child").value = (groupData["兒主"] || []).join("\n");
+      document.getElementById("adm-auto-msg").classList.add("hidden");
+      document.getElementById("adm-csv-status").classList.add("hidden");
+      document.getElementById("admin-last-updated").textContent =
+        siteConfig.lastUpdated ? `最後修正日期：${siteConfig.lastUpdated}` : "最後修正日期：尚未修改（預設值）";
+      document.getElementById("admin-editor-modal").classList.remove("hidden");
+    }
+
+    function closeAdminEditor() {
+      document.getElementById("admin-editor-modal").classList.add("hidden");
+    }
+
+    function autoFillScheduleByDay() {
+      const val = document.getElementById("adm-date").value.trim();
+      const msg = document.getElementById("adm-auto-msg");
+      let dayType = "";
+
+      if (val.includes("(日)") || val.includes("星期日") || val.includes("週日")) {
+        dayType = "sun";
+      } else if (val.includes("(六)") || val.includes("星期六") || val.includes("週六")) {
+        dayType = "sat";
+      } else {
+        const d = new Date(val.replace(/[^\d\/-]/g, ""));
+        if (!isNaN(d.getTime())) {
+          if (d.getDay() === 0) dayType = "sun";
+          if (d.getDay() === 6) dayType = "sat";
+        }
+      }
+
+      if (dayType === "sun") {
+        document.getElementById("adm-time").value = "下午14:30";
+        document.getElementById("adm-title").value = `${val} 受洗禮拜報名`;
+        document.getElementById("adm-info-jc").value =
+          `A.【江翠/新莊受洗資訊】(在江子翠受洗)\n一、受洗時間：${val}下午14:30\n二、請於受洗當日下午14:00，在江翠主會堂台前處報到。\n三、請身穿深色衣物並攜帶由裡到外換洗衣物一套、毛巾、拖鞋。\n四、需上基要真理課程：\n　　當天13:40至兒主教室，找栗牧師報到\n　　兒童請至幼主教室找宜興長老報到`;
+        document.getElementById("adm-info-lk").value =
+          `B.【林口受洗資訊】(在林口受洗)\n一、受洗時間：${val}下午14:30\n二、請於受洗當日下午14:00，在林口主會堂「鋼琴前」座位區報到。\n三、請身穿深色衣物並攜帶由裡到外換洗衣物一套、毛巾、拖鞋。\n四、需上基要真理課程者：\n　　請當天下午13:45至林口教會二樓會議室，找益修牧師報到。`;
+        siteConfig.jcTruthTime = "13:40";
+        siteConfig.lkTruthTime = "13:45";
+        msg.textContent = "已偵測為「星期日」，自動套用預設時程（14:30受洗／14:00報到／基要真理 江翠13:40、林口13:45）。";
+        msg.classList.remove("hidden");
+      } else if (dayType === "sat") {
+        document.getElementById("adm-time").value = "上午10:00";
+        document.getElementById("adm-title").value = `${val} 受洗禮拜報名`;
+        document.getElementById("adm-info-jc").value =
+          `A.【江翠/新莊受洗資訊】(在江子翠受洗)\n一、受洗時間：${val}上午10:00\n二、請於受洗當日上午9:30，在江翠主會堂台前處報到。\n三、請身穿深色衣物並攜帶由裡到外換洗衣物一套、毛巾、拖鞋。\n四、需上基要真理課程：\n　　當天9:00至兒主教室，找栗牧師報到\n　　兒童請至幼主教室找宜興長老報到`;
+        document.getElementById("adm-info-lk").value =
+          `B.【林口受洗資訊】(在林口受洗)\n一、受洗時間：${val}上午10:00\n二、請於受洗當日上午9:30，在林口主會堂「鋼琴前」座位區報到。\n三、請身穿深色衣物並攜帶由裡到外換洗衣物一套、毛巾、拖鞋。\n四、需上基要真理課程者：\n　　請當天上午9:00至林口教會二樓會議室，找益修牧師報到。`;
+        siteConfig.jcTruthTime = "9:00";
+        siteConfig.lkTruthTime = "9:00";
+        msg.textContent = "已偵測為「星期六」，自動套用預設時程（10:00受洗／9:30報到／基要真理 江翠9:00、林口9:00）。";
+        msg.classList.remove("hidden");
+      }
+    }
+
+    function saveAdminConfig() {
+      const now = new Date();
+      const ts = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+      const parseLines = (id, fallback) => {
+        const lines = document.getElementById(id).value
+          .split(/\r?\n/)
+          .map(s => s.trim())
+          .filter(Boolean);
+        return lines.length > 0 ? lines : [fallback];
+      };
+
+      groupData = {
+        "家庭弟兄": parseLines("adm-grp-brother", "我還沒有小組"),
+        "家庭姊妹": parseLines("adm-grp-sister", "我還沒有小組"),
+        "社青": parseLines("adm-grp-ya", "我還沒有小組"),
+        "學青": parseLines("adm-grp-youth", "我還沒有小組"),
+        "兒主": parseLines("adm-grp-child", "我沒有天包店")
+      };
+      localStorage.setItem(STORAGE_GROUPS, JSON.stringify(groupData));
+
+      siteConfig = {
+        ...siteConfig,
+        date: document.getElementById("adm-date").value.trim(),
+        time: document.getElementById("adm-time").value.trim(),
+        title: document.getElementById("adm-title").value.trim(),
+        privacy: document.getElementById("adm-privacy").value.trim(),
+        infoJc: document.getElementById("adm-info-jc").value,
+        infoLk: document.getElementById("adm-info-lk").value,
+        sheetsUrl: document.getElementById("adm-sheets-url").value.trim(),
+        lastUpdated: ts
+      };
+      localStorage.setItem(STORAGE_CONFIG, JSON.stringify(siteConfig));
+      applySiteConfig();
+      renderGroupOptions();
+      updateTruthHint();
+      closeAdminEditor();
+      showToast("已發布並更新全站資訊與小組清單！");
+    }
+
+    function resetSiteConfig() {
+      localStorage.removeItem(STORAGE_CONFIG);
+      siteConfig = { ...DEFAULT_CONFIG };
+      applySiteConfig();
+      openAdminEditor();
+      showToast("已還原為預設網站資訊。");
+    }
+
+    // ===== 還原預設小組清單 =====
+    function resetGroupData() {
+      localStorage.removeItem(STORAGE_GROUPS);
+      groupData = JSON.parse(JSON.stringify(DEFAULT_GROUPS));
+      document.getElementById("adm-grp-brother").value = (groupData["家庭弟兄"] || []).join("\n");
+      document.getElementById("adm-grp-sister").value = (groupData["家庭姊妹"] || []).join("\n");
+      document.getElementById("adm-grp-ya").value = (groupData["社青"] || []).join("\n");
+      document.getElementById("adm-grp-youth").value = (groupData["學青"] || []).join("\n");
+      document.getElementById("adm-grp-child").value = (groupData["兒主"] || []).join("\n");
+      const st = document.getElementById("adm-csv-status");
+      st.textContent = "已還原為預設小組清單，請記得點擊「發布並更新全站」。";
+      st.classList.remove("hidden");
+      showToast("已還原預設小組清單。");
+    }
+
+    // ===== 初始化 =====
+    applySiteConfig();
+    setFontSize(localStorage.getItem(STORAGE_FONT) || "normal");
+  </script>
+</body>
+</html>
